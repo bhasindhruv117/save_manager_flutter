@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package save_manager;
+
+// Base message for all save data
+message SaveData {
+  string save_id = 1;
+  int64 timestamp = 2;
+  bytes data = 3;
+  string data_type = 4;
+}
+
+// Container for multiple save modules
+message SaveContainer {
+  map<string, SaveData> modules = 1;
+  int64 version = 2;
+  int64 created_at = 3;
+  int64 updated_at = 4;
+}
+
+// Metadata for save files
+message SaveMetadata {
+  string save_name = 1;
+  int64 created_at = 2;
+  int64 updated_at = 3;
+  int32 module_count = 4;
+  repeated string module_ids = 5;
+}
